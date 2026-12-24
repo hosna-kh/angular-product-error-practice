@@ -1,0 +1,31 @@
+<main>
+  <header>
+    <span>تمرین عملی ۱ · آسان · ۱۰ دقیقه</span>
+    <h1>مدیریت خطا در دریافت محصولات</h1>
+    <p>پاسخ موفق، خطای سرور و خطای شبکه را امتحان کن و سپس دوباره محصولات را دریافت کن.</p>
+  </header>
+  <section class="panel" [attr.aria-busy]="isLoading">
+    <label for="scenario">پاسخ API آزمایشی</label>
+    <select id="scenario" [value]="mockApi.scenario" [disabled]="isLoading" (change)="mockApi.setScenario($any($event.target).value)">
+      <option value="success">موفق — لیست محصولات</option>
+      <option value="server-error">خطای سرور — 500</option>
+      <option value="network-error">خطای شبکه — 0</option>
+    </select>
+    <p class="hint">پاسخ پس از حدود یک ثانیه می‌رسد؛ نیازی به بک‌اند نیست.</p>
+    <button (click)="getProducts()" [disabled]="isLoading">
+      {{ isLoading ? 'در حال دریافت...' : (errorMessage ? 'تلاش مجدد' : 'دریافت محصولات') }}
+    </button>
+    <p role="status">{{ isLoading ? 'در حال دریافت محصولات...' : 'آمادهٔ دریافت' }}</p>
+    @if (errorMessage) {
+      <p class="error" role="alert">{{ errorMessage }}</p>
+    }
+    @for (product of products; track product.id) {
+      <p class="product">{{ product.name }}</p>
+    }
+  </section>
+  <aside>
+    <h2>راه‌حل تمرین</h2>
+    <p>خطا با پیام مناسب نمایش داده می‌شود و وضعیت دریافت پس از موفقیت یا خطا پایان می‌یابد. هنگام دریافت، درخواست تکراری ثبت نمی‌شود.</p>
+    <p>برای بررسی تلاش مجدد، ابتدا یک حالت خطا و سپس حالت موفق را انتخاب کن. پیام قبلی با شروع درخواست جدید پاک می‌شود.</p>
+  </aside>
+</main>
